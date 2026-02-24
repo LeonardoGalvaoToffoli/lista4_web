@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Componentes</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div id="progresso-leitura"></div>
+<main id="container-principal">
+    <section id="secao-formulario" class="card">
+        <h2>Exemplos de Formulário</h2>
+        <form id="form-exemplo">
+            <div class="campo">
+                <label>Nome (text):</label>
+                <label for="campo-nome"></label><input type="text" id="campo-nome" placeholder="Digite algo...">
+            </div>
+
+            <div class="campo">
+                <label>Senha (password):</label>
+                <label for="campo-senha"></label><input type="password" id="campo-senha" placeholder="Sua senha">
+            </div>
+
+            <div class="campo-inline">
+                <input type="checkbox" id="campo-check">
+                <label for="campo-check">Aceito os termos (checkbox)</label>
+            </div>
+
+            <div class="campo-inline">
+                <label>
+                    <input type="radio" name="genero" value="m">
+                </label> <label>Masc</label>
+                <label>
+                    <input type="radio" name="genero" value="f">
+                </label> <label>Fem (radio)</label>
+            </div>
+
+            <div class="campo">
+                <label>Arquivo (file):</label>
+                <input type="file" id="campo-arquivo">
+            </div>
+            <div class="campo">
+                <label>Bio (Textarea):</label>
+                <label for="campo-bio"></label><textarea id="campo-bio" rows="4" placeholder="Conte sobre você..."></textarea>
+            </div>
+
+            <div class="campo">
+                <label>Tecnologias (Select Multiple):</label>
+                <label for="campo-select"></label><select id="campo-select" multiple>
+                    <option value="java">Java</option>
+                    <option value="spring">Spring Boot</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="js">JavaScript</option>
+                </select>
+                <small>Segure Ctrl (ou Cmd) para selecionar vários</small>
+            </div>
+
+            <div class="botoes-container">
+                <button type="submit" id="btn-submit">Enviar Dados (submit)</button>
+
+                <hr>
+
+                <button type="button" id="btn-toggle">Habilitar Próximo Botão (disable)</button>
+                <button type="button" id="btn-bloqueado" disabled>Botão Bloqueado</button>
+            </div>
+        </form>
+
+    </section>
+    <section id="secao-eventos" class="card">
+        <h2>Exemplos de Eventos</h2>
+
+        <div class="bloco-evento">
+            <p>Clique em um botão(click)(confira no log):</p>
+            <button class="btn-evento" data-nome="Botão A">A</button>
+            <button class="btn-evento" data-nome="Botão B">B</button>
+            <button class="btn-evento" data-nome="Botão C">C</button>
+        </div>
+
+        <hr>
+
+        <div class="bloco-evento">
+            <label>Digite algo (Keypress):</label>
+            <label for="input-digitacao"></label><input type="text" id="input-digitacao" placeholder="Escreva aqui...">
+            <p>Você está digitando: <span id="resultado-digitacao" class="destaque"></span></p>
+        </div>
+
+        <hr>
+
+        <div class="bloco-evento">
+            <p>Área de Interação (Clique duplo para deixar um ponto(dblclick) / Scroll p/baixo ou p/cima(scroll):</p>
+            <div id="area-interativa">
+                <span id="status-scroll">Aguardando scroll...</span>
+            </div>
+            <p>Pressione e segure Ctrl+b ou Cmd+b para mudar a cor de tela (keydown/keyup/ crtlkey)</p>
+        </div>
+
+        <hr>
+
+        <div class="bloco-evento">
+            <label>Mover barra (Mousemove):</label>
+            <label for="range-mouse"></label><input type="range" id="range-mouse" min="10" max="200" value="50">
+            <div id="caixa-dinamica"></div>
+        </div>
+
+        <hr>
+
+        <div class="bloco-evento">
+            <p>Passe o mouse na bola (mouseover/mouseout):</p>
+            <div id="bola-interativa"></div>
+        </div>
+
+        <div id="barra-progresso"></div>
+        <label>Barra de Progressão de avanço da pagina no topo da tela(scroll)</label>
+
+    </section>
+
+    <section id="secao-loading" class="card">
+        <h2>Loading e Temporizadores</h2>
+
+        <div class="bloco-evento">
+            <p id="texto-colorido" style="color: blue; font-weight: bold;">
+                Este texto mudará de cor após 5 segundos.
+            </p>
+            <button type="button" id="btn-temporizador">Iniciar Temporizador</button>
+        </div>
+
+        <hr>
+
+        <div class="bloco-evento">
+            <p>Status do Documento (load): <span id="status-documento" class="destaque">Carregando...</span></p>
+            <p>Atualize a Página para mostrar a mensagem beforeunload</p>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
